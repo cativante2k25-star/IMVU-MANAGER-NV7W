@@ -16,14 +16,14 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
           cache-disabled: true
       - name: Extract test source
         run: unzip -q source.zip -d build-source
-      - name: Install Android SDK
-        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
       - name: Compile debug APK
         run: gradle -p build-source --no-daemon :app:assembleDebug
       - name: Prepare APK
