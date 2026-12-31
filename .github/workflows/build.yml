@@ -24,6 +24,17 @@ jobs:
           cache-disabled: true
       - name: Extract test source
         run: unzip -q source.zip -d build-source
+      - name: Align Java and Kotlin targets
+        run: |
+          cat >> build-source/app/build.gradle <<'EOF'
+          android {
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
+              }
+              kotlinOptions { jvmTarget = '17' }
+          }
+          EOF
       - name: Compile debug APK
         run: gradle -p build-source --no-daemon :app:assembleDebug
       - name: Prepare APK
